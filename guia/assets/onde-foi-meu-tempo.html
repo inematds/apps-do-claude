@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde foi meu tempo</title>
+<style>
+  :root { --fundo:#0c0c10; --cartao:#17171d; --texto:#f2f2f5; --fraco:#9a9aa6; --amarelo:#FACC15; --linha:#2a2a33; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.45 system-ui, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:22px; margin:0 0 4px; } h1 span { color:var(--amarelo); }
+  .sub { color:var(--fraco); margin:0 0 18px; font-size:14px; }
+  .cartao { background:var(--cartao); border:1px solid var(--linha); border-radius:12px; padding:16px; margin-bottom:14px; }
+  .agora { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  input, select, button { font:inherit; border-radius:8px; border:1px solid var(--linha); background:#0f0f14; color:var(--texto); padding:9px 12px; }
+  input { flex:1; min-width:160px; }
+  button { background:var(--amarelo); color:#111; border:0; font-weight:700; cursor:pointer; }
+  button.sec { background:transparent; color:var(--texto); border:1px solid var(--linha); font-weight:500; }
+  .relogio { font-size:40px; font-weight:800; letter-spacing:1px; margin:12px 0 0; font-variant-numeric:tabular-nums; }
+  .barra { display:flex; align-items:center; gap:10px; margin:8px 0; font-size:14px; }
+  .barra b { width:150px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .barra .tr { flex:1; height:12px; background:#0f0f14; border-radius:6px; overflow:hidden; }
+  .barra .tr i { display:block; height:100%; background:var(--amarelo); }
+  .barra em { width:70px; text-align:right; font-style:normal; color:var(--fraco); }
+  .dica { color:var(--fraco); font-size:13px; }
+  ul { padding-left:18px; margin:6px 0 0; } li { margin:3px 0; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Onde foi meu <span>tempo</span></h1>
+  <p class="sub">Marque o que você está fazendo. No fim do dia você vê para onde o tempo foi e o que dá para entregar à IA.</p>
+
+  <section class="cartao">
+    <div class="agora">
+      <input id="tarefa" placeholder="O que você está fazendo agora?" list="sugestoes">
+      <datalist id="sugestoes"></datalist>
+      <select id="tipo" aria-label="Tipo">
+        <option>Criar</option><option>Responder mensagens</option><option>Reunião</option>
+        <option>Tarefa repetida</option><option>Pausa</option>
+      </select>
+      <button id="iniciar">Começar</button>
+      <button id="parar" class="sec">Parar</button>
+    </div>
+    <div class="relogio" id="relogio">00:00</div>
+    <p class="dica" id="estado">Parado. Aviso de pausa a cada <input id="foco" type="number" min="10" max="120" value="50" style="width:70px;min-width:0;padding:4px 6px"> min de foco.</p>
+  </section>
+
+  <section class="cartao">
+    <h2 style="font-size:16px;margin:0 0 6px">Hoje, por tipo</h2>
+    <div id="porTipo"></div>
+  </section>
+
+  <section class="cartao">
+    <h2 style="font-size:16px;margin:0 0 6px">Dá para a IA fazer?</h2>
+    <p class="dica">Tudo que você marcou como "Tarefa repetida" ou "Responder mensagens" hoje. Leve esta lista ao Claude e pergunte o que dá para automatizar.</p>
+    <ul id="candidatos"></ul>
+  </section>
+  <button id="limpar" class="sec">Zerar o dia</button>
+</main>
+<script>
+(function () {
+  var CHAVE = "onde-foi-meu-tempo";
+  function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)) || { dia: hojeStr(), blocos: [], atual: null }; } catch (e) { return { dia: hojeStr(), blocos: [], atual: null }; } }
+  function gravar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (e) {} }
+  function hojeStr() { return new Date().toISOString().slice(0, 10); }
+  function mmss(ms) { var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return h ? h + "h" + String(m).padStart(2, "0") : String(m).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+  var st = ler();
+  if (st.dia !== hojeStr()) { st = { dia: hojeStr(), blocos: [], atual: null }; gravar(); }
+  var $ = function (id) { return document.getElementById(id); };
+  var avisado = false;
+
+  function parar() {
+    if (!st.atual) return;
+    st.blocos.push({ tarefa: st.atual.tarefa, tipo: st.atual.tipo, ms: Date.now() - st.atual.ini });
+    st.atual = null; gravar(); desenhar();
+  }
+  $("iniciar").onclick = function () {
+    var t = $("tarefa").value.trim() || "(sem nome)";
+    parar();
+    st.atual = { tarefa: t, tipo: $("tipo").value, ini: Date.now() }; avisado = false; gravar(); desenhar();
+    if (window.Notification && Notification.permission === "default") { try { Notification.requestPermission(); } catch (e) {} }
+  };
+  $("parar").onclick = parar;
+  $("limpar").onclick = function () { st = { dia: hojeStr(), blocos: [], atual: null }; gravar(); desenhar(); };
+
+  function desenhar() {
+    var soma = {}, total = 0, cand = {}, nomes = {};
+    st.blocos.forEach(function (b) { soma[b.tipo] = (soma[b.tipo] || 0) + b.ms; total += b.ms; nomes[b.tarefa] = 1;
+      if (b.tipo === "Tarefa repetida" || b.tipo === "Responder mensagens") cand[b.tarefa] = (cand[b.tarefa] || 0) + b.ms; });
+    $("porTipo").innerHTML = Object.keys(soma).sort(function (a, b) { return soma[b] - soma[a]; }).map(function (k) {
+      return '<div class="barra"><b>' + esc(k) + '</b><span class="tr"><i style="width:' + Math.round(soma[k] / total * 100) + '%"></i></span><em>' + mmss(soma[k]) + '</em></div>';
+    }).join("") || '<p class="dica">Nada marcado ainda hoje.</p>';
+    $("candidatos").innerHTML = Object.keys(cand).map(function (k) { return "<li>" + esc(k) + " — " + mmss(cand[k]) + "</li>"; }).join("") || '<li class="dica">Nenhuma ainda.</li>';
+    $("sugestoes").innerHTML = Object.keys(nomes).map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
+    if (!st.atual) $("relogio").textContent = "00:00";
+    $("estado").firstChild.nodeValue = st.atual ? "Agora: " + st.atual.tarefa + " (" + st.atual.tipo + "). Aviso de pausa a cada " : "Parado. Aviso de pausa a cada ";
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  setInterval(function () {
+    if (!st.atual) { $("relogio").textContent = "00:00"; return; }
+    var ms = Date.now() - st.atual.ini; $("relogio").textContent = mmss(ms);
+    var lim = (parseInt($("foco").value, 10) || 50) * 60000;
+    if (!avisado && ms >= lim && st.atual.tipo !== "Pausa") {
+      avisado = true;
+      try { if (window.Notification && Notification.permission === "granted") new Notification("Hora da pausa", { body: mmss(ms) + " em " + st.atual.tarefa }); } catch (e) {}
+    }
+  }, 1000);
+  desenhar();
+})();
+</script>
+</body>
+</html>

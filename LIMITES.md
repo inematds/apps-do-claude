@@ -7,6 +7,7 @@ lida em 27/11/2026. Recurso em **beta**: confira a página antes de decidir.
 |---|---|
 | Onde roda | Claude Desktop no **Mac** e no **Windows**. Não existe no Linux, na web nem no celular. |
 | Como instala | menu do título do artifact (ou botão direito) → Install as app → Install. Também em Share. O artifact pode ter o próprio botão de instalar. |
+| Onde fica o app | Mac: pasta "Claude Apps" em Aplicativos, Dock (Options › Keep in Dock) e Spotlight. Windows: menu Iniciar (pasta Claude Apps) ou atalho na área de trabalho |
 | Não aparece a opção | atualizar o Claude Desktop; em Team/Enterprise, o dono da conta precisa ligar |
 | O que não instala | artifacts de modelo (Docs, Slides, Sheets), artifacts antigos e live artifacts do Cowork |
 | Permissões (cada uma pede "permitir") | notificação enquanto você usa outros apps; atalho de teclado; flutuar sobre as janelas; ícone na barra de menus; **acesso total** (rodar programas, ler, mudar e apagar arquivos) |

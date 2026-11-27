@@ -387,7 +387,7 @@
       <a class="btn" href="#comecar">Copiar o pedido e começar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a class="btn ghost" href="#exemplo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver o app de exemplo</a>
+        Ver o app de exemplo</a>
     </div>
     <ul class="fatos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis e aberto. Sem programar: você cola um pedido no Claude.</span></li>
@@ -438,7 +438,7 @@
   <hr class="risco">
   <p class="kicker">Como funciona</p>
   <h2>Do primeiro app à poda, em 6 etapas</h2>
-  <p class="sub">Cada etapa é um pedido pronto que você cola no Claude. Ele não constrói nada antes do seu sim.</p>
+  <p class="sub">Você só cola o primeiro pedido (em Na prática): ele faz o Claude ler o kit e conduzir as outras etapas com você, sem construir nada antes do seu sim. Prefere colar um por um? <a href="https://github.com/inematds/apps-do-claude/blob/main/prompts/PROMPTS.md" target="_blank" rel="noopener">Os 7 pedidos, um por etapa</a>.</p>
   <div class="passos">
     <article class="passo">
       <header><span class="n">1</span><h3>Descubra quais apps valem</h3></header>
@@ -472,7 +472,7 @@
     <article class="passo">
       <header><span class="n">6</span><h3>Guarde a sua cópia</h3></header>
       <div class="quem"><span class="tag ia">O Claude</span><p>Faz uma cópia completa do app num arquivo que fica no seu computador e diz o que para de funcionar fora dele.</p></div>
-      <div class="quem"><span class="tag vigia">O kit</span><p>Guarda cada cópia com a data, para você voltar a uma versão antiga.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Salva o arquivo numa pasta sua, com a data no nome, para voltar a uma versão antiga.</p></div>
       <p class="porque"><span>Por quê</span>O app mora na conta do Claude. A cópia é o que é só seu (veja a questão 1).</p>
     </article>
   </div>
@@ -481,7 +481,8 @@
     <figure class="largo" style="margin:0"><img src="assets/exemplo-tempo.jpg" alt="Tela do app de exemplo Onde foi meu tempo: campo da tarefa, tipo, botões Começar e Parar, relógio, barras do dia por tipo e a lista do que dá para a IA fazer" loading="lazy" width="760" height="690"></figure>
     <div class="bloco">
       <h3>O primeiro app, pronto para colar: "Onde foi meu tempo"</h3>
-      <p class="mut">É o app de exemplo do kit. Você cola no Claude, pede para virar página com botão de instalar, e instala.</p>
+      <p class="mut">É o app de exemplo do kit. Copie o código, cole no Claude com a frase "Transforme este HTML numa página e ponha um botão de instalar como app", e instale.</p>
+      <p class="cta" style="margin:14px 0"><button class="btn" type="button" id="copiarApp" data-src="assets/onde-foi-meu-tempo.html" data-ok="Copiado! Agora cole no Claude." data-er="Não deu para copiar: abra o app e salve a página.">Copiar o código do app</button> <a class="btn ghost" href="assets/onde-foi-meu-tempo.html" target="_blank" rel="noopener">Abrir e testar no navegador</a></p>
       <ul class="lista sim">
         <li><div><strong>Marque o que está fazendo</strong><span>com o tipo: criar, responder mensagens, reunião, tarefa repetida, pausa.</span></div></li>
         <li><div><strong>Aviso de pausa</strong><span>depois dos minutos de foco que você escolher.</span></div></li>
@@ -605,7 +606,7 @@
     </div>
     <div class="bloco">
       <h3>Como virar dono</h3>
-      <p>O último pedido do kit faz uma cópia completa do app num arquivo seu, e o kit guarda cada cópia com a data. Para a página rodar fora do Claude, por um link e num servidor seu, use o kit <a href="https://github.com/inematds/artefatos-livres" target="_blank" rel="noopener">Artefatos Livres</a>.</p>
+      <p>O último pedido do kit faz uma cópia completa do app num arquivo seu, e você salva cada cópia com a data no nome. Para a página rodar fora do Claude, por um link e num servidor seu, use o kit <a href="https://github.com/inematds/artefatos-livres" target="_blank" rel="noopener">Artefatos Livres</a>.</p>
     </div>
   </div>
   <p class="analogia"><b>Como no dia a dia:</b> morar de aluguel. A casa é ótima, mas o contrato é do dono. Você guarda uma cópia dos seus documentos e sabe para onde levar os móveis.</p>
@@ -658,7 +659,7 @@
       <h3>Não funciona</h3>
       <ul class="lista">
         <li><div><strong>Linux, Claude na web e celular</strong><span>a opção de instalar não existe.</span></div></li>
-        <li><div><strong>Os modelos de documento, apresentação e planilha do Claude</strong><span>não instalam, nem páginas antigas e as páginas ao vivo do Cowork.</span></div></li>
+        <li><div><strong>Os modelos de documento, apresentação e planilha do Claude</strong><span>não instalam, nem páginas antigas e as páginas ao vivo do Cowork (o Claude que faz tarefas sozinho no computador).</span></div></li>
         <li><div><strong>A opção não aparece?</strong><span>Atualize o Claude Desktop. Em conta de equipe, quem administra precisa ligar.</span></div></li>
       </ul>
     </div>
@@ -842,5 +843,7 @@
   kick();
 })();
 </script>
+
+<script>(function(){var b=document.getElementById('copiarApp');if(!b)return;var t0=b.textContent;b.addEventListener('click',function(){fetch(b.dataset.src).then(function(r){return r.text()}).then(function(t){return navigator.clipboard.writeText(t)}).then(function(){b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=t0},3000)}).catch(function(){b.textContent=b.dataset.er;setTimeout(function(){b.textContent=t0},4000)})})})();</script>
 </body>
 </html>

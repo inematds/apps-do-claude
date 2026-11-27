@@ -387,7 +387,7 @@
       <a class="btn" href="#comecar">Copy the request and start
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a class="btn ghost" href="#exemplo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>See the example app</a>
+        See the example app</a>
     </div>
     <ul class="fatos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free, open kit. No coding: you paste a request into Claude.</span></li>
@@ -438,7 +438,7 @@
   <hr class="risco">
   <p class="kicker">How it works</p>
   <h2>From the first app to pruning, in 6 steps</h2>
-  <p class="sub">Each step is a ready-made request you paste into Claude. It builds nothing before your yes.</p>
+  <p class="sub">You only paste the first request (in In practice): it makes Claude read the kit and walk you through the other steps, building nothing before your yes. Prefer pasting one by one? <a href="https://github.com/inematds/apps-do-claude/blob/main/prompts/PROMPTS.md" target="_blank" rel="noopener">The 7 requests, one per step (in Portuguese)</a>.</p>
   <div class="passos">
     <article class="passo">
       <header><span class="n">1</span><h3>Discover which apps are worth it</h3></header>
@@ -472,7 +472,7 @@
     <article class="passo">
       <header><span class="n">6</span><h3>Keep your copy</h3></header>
       <div class="quem"><span class="tag ia">Claude</span><p>Makes a complete copy of the app in a file that stays on your computer and tells you what stops working outside it.</p></div>
-      <div class="quem"><span class="tag vigia">The kit</span><p>Keeps each copy with its date, so you can go back to an older version.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Save the file in a folder of yours, with the date in the name, so you can go back to an older version.</p></div>
       <p class="porque"><span>Why</span>The app lives in the Claude account. The copy is the part that is only yours (see question 1).</p>
     </article>
   </div>
@@ -481,7 +481,8 @@
     <figure class="largo" style="margin:0"><img src="../assets/exemplo-tempo.jpg" alt="Screen of the example app Onde foi meu tempo (Where did my time go): task field, type, Start and Stop buttons, clock, bars of the day by type and the list of what AI can do" loading="lazy" width="760" height="690"></figure>
     <div class="bloco">
       <h3>The first app, ready to paste: "Onde foi meu tempo" ("Where did my time go")</h3>
-      <p class="mut">It is the kit's example app. You paste it into Claude, ask it to become a page with an install button, and install it.</p>
+      <p class="mut">It is the kit's example app (its screen is in Portuguese). Copy the code, paste it into Claude with "Turn this HTML into a page, translate it to English and add an install as app button", and install it.</p>
+      <p class="cta" style="margin:14px 0"><button class="btn" type="button" id="copiarApp" data-src="../assets/onde-foi-meu-tempo.html" data-ok="Copied! Now paste it into Claude." data-er="Could not copy: open the app and save the page.">Copy the app code</button> <a class="btn ghost" href="../assets/onde-foi-meu-tempo.html" target="_blank" rel="noopener">Open and try it in the browser</a></p>
       <ul class="lista sim">
         <li><div><strong>Mark what you are doing</strong><span>with the type: creating, answering messages, meeting, repeated task, break.</span></div></li>
         <li><div><strong>Break alert</strong><span>after the minutes of focus you choose.</span></div></li>
@@ -605,7 +606,7 @@
     </div>
     <div class="bloco">
       <h3>How to become the owner</h3>
-      <p>The kit's last request makes a complete copy of the app in a file of your own, and the kit keeps each copy with its date. To run the page outside Claude, through a link and on a server of your own, use the <a href="https://github.com/inematds/artefatos-livres" target="_blank" rel="noopener">Artefatos Livres</a> kit.</p>
+      <p>The kit's last request makes a complete copy of the app in a file of your own, and you save each copy with the date in its name. To run the page outside Claude, through a link and on a server of your own, use the <a href="https://github.com/inematds/artefatos-livres" target="_blank" rel="noopener">Artefatos Livres</a> kit.</p>
     </div>
   </div>
   <p class="analogia"><b>In everyday life:</b> renting a home. The house is great, but the lease belongs to the owner. You keep a copy of your documents and know where to take the furniture.</p>
@@ -658,7 +659,7 @@
       <h3>Does not work</h3>
       <ul class="lista">
         <li><div><strong>Linux, Claude on the web and phone</strong><span>the install option does not exist.</span></div></li>
-        <li><div><strong>Claude's document, presentation and spreadsheet templates</strong><span>don't install, nor do old pages and Cowork's live pages.</span></div></li>
+        <li><div><strong>Claude's document, presentation and spreadsheet templates</strong><span>don't install, nor do old pages and Cowork's live pages (the Claude that does tasks on its own on your computer).</span></div></li>
         <li><div><strong>Don't see the option?</strong><span>Update Claude Desktop. On a team account, the admin has to turn it on.</span></div></li>
       </ul>
     </div>
@@ -842,5 +843,7 @@
   kick();
 })();
 </script>
+
+<script>(function(){var b=document.getElementById('copiarApp');if(!b)return;var t0=b.textContent;b.addEventListener('click',function(){fetch(b.dataset.src).then(function(r){return r.text()}).then(function(t){return navigator.clipboard.writeText(t)}).then(function(){b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=t0},3000)}).catch(function(){b.textContent=b.dataset.er;setTimeout(function(){b.textContent=t0},4000)})})})();</script>
 </body>
 </html>

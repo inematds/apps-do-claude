@@ -387,7 +387,7 @@
       <a class="btn" href="#comecar">Copiar el pedido y empezar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a class="btn ghost" href="#exemplo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver el app de ejemplo</a>
+        Ver el app de ejemplo</a>
     </div>
     <ul class="fatos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratis y abierto. Sin programar: pegas un pedido en Claude.</span></li>
@@ -438,7 +438,7 @@
   <hr class="risco">
   <p class="kicker">Cómo funciona</p>
   <h2>Del primer app a la poda, en 6 etapas</h2>
-  <p class="sub">Cada etapa es un pedido listo que pegas en Claude. Él no construye nada antes de tu sí.</p>
+  <p class="sub">Solo pegas el primer pedido (en En la práctica): hace que Claude lea el kit y te guíe por las otras etapas, sin construir nada antes de tu sí. ¿Prefieres pegarlos uno por uno? <a href="https://github.com/inematds/apps-do-claude/blob/main/prompts/PROMPTS.md" target="_blank" rel="noopener">Los 7 pedidos, uno por etapa (en portugués)</a>.</p>
   <div class="passos">
     <article class="passo">
       <header><span class="n">1</span><h3>Descubre cuáles apps valen</h3></header>
@@ -472,7 +472,7 @@
     <article class="passo">
       <header><span class="n">6</span><h3>Guarda tu copia</h3></header>
       <div class="quem"><span class="tag ia">Claude</span><p>Hace una copia completa del app en un archivo que queda en tu computadora y dice qué deja de funcionar fuera de él.</p></div>
-      <div class="quem"><span class="tag vigia">El kit</span><p>Guarda cada copia con la fecha, para que puedas volver a una versión antigua.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Guardas el archivo en una carpeta tuya, con la fecha en el nombre, para volver a una versión antigua.</p></div>
       <p class="porque"><span>Por qué</span>El app vive en la cuenta de Claude. La copia es lo único que es solo tuyo (mira la cuestión 1).</p>
     </article>
   </div>
@@ -481,7 +481,8 @@
     <figure class="largo" style="margin:0"><img src="../assets/exemplo-tempo.jpg" alt="Pantalla del app de ejemplo Onde foi meu tempo: campo de la tarea, tipo, botones Empezar y Parar, reloj, barras del día por tipo y la lista de lo que la IA puede hacer" loading="lazy" width="760" height="690"></figure>
     <div class="bloco">
       <h3>El primer app, listo para pegar: "Onde foi meu tempo" ("¿Adónde se fue mi tiempo?")</h3>
-      <p class="mut">Es el app de ejemplo del kit. Lo pegas en Claude, le pides que lo vuelva página con botón de instalar, y lo instalas.</p>
+      <p class="mut">Es el app de ejemplo del kit (su pantalla está en portugués). Copia el código, pégalo en Claude con "Convierte este HTML en una página, tradúcela al español y añade un botón de instalar como app", e instálalo.</p>
+      <p class="cta" style="margin:14px 0"><button class="btn" type="button" id="copiarApp" data-src="../assets/onde-foi-meu-tempo.html" data-ok="¡Copiado! Ahora pégalo en Claude." data-er="No se pudo copiar: abre el app y guarda la página.">Copiar el código del app</button> <a class="btn ghost" href="../assets/onde-foi-meu-tempo.html" target="_blank" rel="noopener">Abrir y probar en el navegador</a></p>
       <ul class="lista sim">
         <li><div><strong>Marca lo que estás haciendo</strong><span>con el tipo: crear, responder mensajes, reunión, tarea repetida, pausa.</span></div></li>
         <li><div><strong>Aviso de pausa</strong><span>después de los minutos de enfoque que elijas.</span></div></li>
@@ -605,7 +606,7 @@
     </div>
     <div class="bloco">
       <h3>Cómo volverte dueño</h3>
-      <p>El último pedido del kit hace una copia completa del app en un archivo tuyo, y el kit guarda cada copia con la fecha. Para que la página funcione fuera de Claude, por un enlace y en un servidor tuyo, usa el kit <a href="https://github.com/inematds/artefatos-livres" target="_blank" rel="noopener">Artefatos Livres</a>.</p>
+      <p>El último pedido del kit hace una copia completa del app en un archivo tuyo, y tú guardas cada copia con la fecha en el nombre. Para que la página funcione fuera de Claude, por un enlace y en un servidor tuyo, usa el kit <a href="https://github.com/inematds/artefatos-livres" target="_blank" rel="noopener">Artefatos Livres</a>.</p>
     </div>
   </div>
   <p class="analogia"><b>Como en el día a día:</b> vivir de alquiler. La casa es muy buena, pero el contrato es del dueño. Tú guardas una copia de tus documentos y sabes adónde llevar los muebles.</p>
@@ -658,7 +659,7 @@
       <h3>No funciona</h3>
       <ul class="lista">
         <li><div><strong>Linux, Claude en la web y celular</strong><span>la opción de instalar no existe.</span></div></li>
-        <li><div><strong>Las plantillas de documento, presentación y hoja de cálculo de Claude</strong><span>no se instalan, ni tampoco las páginas antiguas y las páginas en vivo de Cowork.</span></div></li>
+        <li><div><strong>Las plantillas de documento, presentación y hoja de cálculo de Claude</strong><span>no se instalan, ni tampoco las páginas antiguas y las páginas en vivo de Cowork (el Claude que hace tareas solo en tu computadora).</span></div></li>
         <li><div><strong>¿La opción no aparece?</strong><span>Actualiza Claude Desktop. En una cuenta de equipo, quien administra tiene que activarla.</span></div></li>
       </ul>
     </div>
@@ -842,5 +843,7 @@
   kick();
 })();
 </script>
+
+<script>(function(){var b=document.getElementById('copiarApp');if(!b)return;var t0=b.textContent;b.addEventListener('click',function(){fetch(b.dataset.src).then(function(r){return r.text()}).then(function(t){return navigator.clipboard.writeText(t)}).then(function(){b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=t0},3000)}).catch(function(){b.textContent=b.dataset.er;setTimeout(function(){b.textContent=t0},4000)})})})();</script>
 </body>
 </html>
