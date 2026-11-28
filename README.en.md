@@ -15,6 +15,8 @@ This free kit helps you choose **the 2 or 3 that are worth it** using the **app 
 
 Full guide (landing page + step by step): **https://inematds.github.io/apps-do-claude/guia/en/**
 
+🎬 Video: https://www.youtube.com/watch?v=HpQP1U6KnpA
+
 ## How to start: paste this into Claude
 
 > Read the repository https://github.com/inematds/apps-do-claude (README, prompts/PROMPTS.md and LIMITES.md). Then, based on what you know about me, list the tools and pages I use every week and run all of them through the app filter: 3 or more times a week = app; needs to reach me (notification, shortcut, menu bar, my files) = app; similar to another one = becomes a tab of that one. Tell me the 2 or 3 apps I should build first, starting with the one that eats up most of my time. Don't build anything before I say yes.

@@ -15,6 +15,8 @@ Este kit gratuito te ayuda a elegir **las 2 o 3 que valen la pena** con el **fil
 
 Guía completa (landing + paso a paso): **https://inematds.github.io/apps-do-claude/guia/es/**
 
+🎬 Video: https://www.youtube.com/watch?v=HpQP1U6KnpA
+
 ## Cómo empezar: pega esto en Claude
 
 > Lee el repositorio https://github.com/inematds/apps-do-claude (README, prompts/PROMPTS.md y LIMITES.md). Después, con base en lo que sabes de mí, haz una lista de las herramientas y páginas que uso cada semana y pásalo todo por el filtro del app: 3 veces o más por semana = app; necesita alcanzarme (aviso, atajo, barra de menús, mis archivos) = app; parecida a otra = pasa a ser una pestaña de la otra. Dime las 2 o 3 apps que debo construir primero, empezando por la que más tiempo me consume. No construyas nada antes de que yo diga que sí.

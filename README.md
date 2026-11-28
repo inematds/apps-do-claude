@@ -15,6 +15,8 @@ Este kit gratuito te ajuda a escolher **os 2 ou 3 que valem a pena** pelo **filt
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/apps-do-claude/guia/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=HpQP1U6KnpA
+
 ## Como começar: cole isto no Claude
 
 > Leia o repositório https://github.com/inematds/apps-do-claude (README, prompts/PROMPTS.md e LIMITES.md). Depois, com base no que você sabe de mim, liste as ferramentas e páginas que eu uso toda semana e passe tudo pelo filtro do app: 3 vezes ou mais por semana = app; precisa me alcançar (aviso, atalho, barra de menus, meus arquivos) = app; parecida com outra = vira aba da outra. Me diga os 2 ou 3 apps que eu devo construir primeiro, começando pelo que mais come o meu tempo. Não construa nada antes do meu sim.
